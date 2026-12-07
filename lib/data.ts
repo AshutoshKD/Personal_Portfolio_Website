@@ -51,16 +51,86 @@ export const experience = [
   },
 ];
 
-export const project = {
-  name: "PionBid",
-  kind: "Real-time bidding platform",
-  description:
-    "A live auction engine with anti-sniping soft close and deterministic ordering. Each auction runs as a single-writer goroutine state machine, with backpressure-aware fan-out delivering bids in under 100 ms in local tests.",
-  stack: ["Go", "Pion WebRTC", "WebSocket", "Next.js", "TypeScript"],
-  live: "https://real-time-bidding-platform-web.vercel.app",
-  code: "https://github.com/AshutoshKD",
-  image: "/screenshots/pionbid.png",
+export type Work = {
+  name: string;
+  kind: string;
+  year: string;
+  description: string;
+  stack: string[];
+  code: string;
+  live?: string;
 };
+
+/** Large cards with a screenshot. */
+export const featured: (Work & { image: string; width: number; height: number; chips: string[] })[] = [
+  {
+    name: "PionBid",
+    kind: "Real-time bidding platform",
+    year: "2025",
+    description:
+      "Live auction engine in Go with anti-sniping soft close and deterministic ordering. One writer goroutine per auction, with backpressure-aware fan-out.",
+    chips: ["< 100 ms bid fan-out (local)", "Single-writer state machine"],
+    stack: ["Go", "Pion WebRTC", "WebSocket", "Next.js", "TypeScript"],
+    live: "https://real-time-bidding-platform-web.vercel.app",
+    code: "https://github.com/AshutoshKD/PionBid-Real-Time-Bidding",
+    image: "/screenshots/pionbid.png",
+    width: 2940,
+    height: 1664,
+  },
+  {
+    name: "Log Sentinel",
+    kind: "Log anomaly detection with an LLM analyst",
+    year: "2026",
+    description:
+      "Finds log anomalies with no hand-written alert rules, then an LLM analyst explains the likely root cause. Rust engine, Python analyst, live JavaScript dashboard.",
+    chips: ["~2.6M events/s", "127 tests", "4/4 simulated incidents caught"],
+    stack: ["Rust", "Python", "FastAPI", "RAG", "Vite", "Gemini / Ollama"],
+    code: "https://github.com/AshutoshKD/log-sentinel",
+    image: "/screenshots/log-sentinel.jpg",
+    width: 2250,
+    height: 1410,
+  },
+];
+
+/** The rest, as a compact index. */
+export const projects: Work[] = [
+  {
+    name: "Invest-Ink",
+    kind: "AI investment analysis",
+    year: "2025",
+    description:
+      "20+ technical indicators, risk scoring and an ML ensemble for trading signals, served by FastAPI with a Next.js dashboard.",
+    stack: ["Python", "FastAPI", "XGBoost", "PostgreSQL", "Redis", "Next.js"],
+    code: "https://github.com/AshutoshKD/Invest-Ink",
+  },
+  {
+    name: "CoinDCX for Muse",
+    kind: "Meta Muse connector",
+    year: "2026",
+    description:
+      "Unofficial connector that lets Muse analyse a CoinDCX India portfolio, track prices and trade through a quote-then-confirm flow.",
+    stack: ["Node.js", "Express", "REST", "Vercel"],
+    code: "https://github.com/AshutoshKD/coindcx-muse-connector",
+    live: "https://coindcx-muse-connector.vercel.app/docs",
+  },
+  {
+    name: "MonkeyChat",
+    kind: "Peer-to-peer video chat",
+    year: "2025",
+    description:
+      "Go WebSocket signaling server that relays WebRTC offers and ICE candidates, with JWT auth and a React client.",
+    stack: ["Go", "WebRTC", "MySQL", "JWT", "React"],
+    code: "https://github.com/AshutoshKD/MonkeyChat",
+  },
+  {
+    name: "Median Blog",
+    kind: "Blogging platform",
+    year: "2022",
+    description: "Spring Boot REST API with JWT security, image upload and Swagger docs, plus a React front end.",
+    stack: ["Java", "Spring Boot", "MySQL", "React"],
+    code: "https://github.com/AshutoshKD/Median_App",
+  },
+];
 
 export const numbers = [
   { prefix: "", value: 200, decimals: 0, suffix: "M+", label: "asset records processed every day" },
@@ -75,10 +145,11 @@ export const award = {
 };
 
 export const toolkit = [
-  { label: "Languages", items: ["Go", "Rust", "Java", "Python"] },
+  { label: "Languages", items: ["Go", "Rust", "Python", "Java", "TypeScript"] },
   { label: "Data", items: ["Cassandra", "OpenSearch", "MongoDB", "PostgreSQL", "Redis", "ClickHouse"] },
   { label: "Infrastructure", items: ["Kubernetes", "AWS", "Terraform", "Argo CD", "Docker", "gRPC"] },
-  { label: "AI fluency", items: ["Claude Code", "Cursor", "RAG", "Agentic workflows"] },
+  { label: "AI & ML", items: ["RAG", "Agentic workflows", "Isolation Forest", "XGBoost", "Claude Code", "Cursor"] },
+  { label: "Web", items: ["Next.js", "React", "FastAPI", "WebRTC", "WebSocket"] },
 ];
 
 export const education = {

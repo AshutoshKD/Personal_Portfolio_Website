@@ -4,7 +4,7 @@ import { motion, useScroll, useSpring } from "framer-motion";
 
 const nav = [
   { label: "Experience", href: "#experience" },
-  { label: "Project", href: "#project" },
+  { label: "Work", href: "#work" },
   { label: "Contact", href: "#contact" },
 ];
 

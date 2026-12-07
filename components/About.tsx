@@ -32,20 +32,27 @@ export function About() {
             <SectionLabel index="01">About</SectionLabel>
           </Reveal>
           <Reveal delay={0.1} className="mt-10 md:mt-16">
-            <div
-              ref={photoRef}
-              className="group relative aspect-[4/5] w-full max-w-[320px] overflow-hidden rounded-t-full bg-paper"
-            >
-              <motion.div style={{ y: imgY }} className="absolute -inset-y-[10%] inset-x-0">
-                <Image
-                  src="/profile.jpg"
-                  alt="Portrait of Ashutosh Dubey"
-                  fill
-                  sizes="320px"
-                  className="object-cover object-top grayscale contrast-[1.05] transition duration-[1400ms] ease-[var(--ease-silk)] group-hover:grayscale-0"
-                />
-              </motion.div>
-              <div className="pointer-events-none absolute inset-0 bg-cobalt/10 mix-blend-multiply transition-opacity duration-[1400ms] group-hover:opacity-0" />
+            <div className="relative w-full max-w-[320px]">
+              {/* offset outline: gives the portrait depth without a memorial-arch silhouette */}
+              <div aria-hidden className="absolute -bottom-3 -right-3 h-full w-full rounded-[28px] border border-cobalt/50" />
+              <div
+                ref={photoRef}
+                className="group relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-paper"
+              >
+                <motion.div style={{ y: imgY }} className="absolute -inset-y-[10%] inset-x-0">
+                  <Image
+                    src="/profile.jpg"
+                    alt="Portrait of Ashutosh Dubey"
+                    fill
+                    sizes="320px"
+                    className="object-cover object-top saturate-[1.05] transition duration-[1400ms] ease-[var(--ease-silk)] group-hover:scale-[1.03]"
+                  />
+                </motion.div>
+                <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-porcelain/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] backdrop-blur">
+                  <span className="h-1.5 w-1.5 rounded-full bg-cobalt" />
+                  {site.location}
+                </div>
+              </div>
             </div>
           </Reveal>
         </div>
